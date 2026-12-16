@@ -1,37 +1,136 @@
-*{
-    margin: 0;
-    padding: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-.main{
-    height:100vh;
-    width: 100%;
-    background-color: blue;
-    color: white;
+
+.main {
+  min-height: 100vh;
+  width: 100%;
+  background-color: blue;
+  color: #ffffff;
+  padding: clamp(80px, 11vw, 110px) clamp(14px, 3vw, 24px) clamp(32px, 5vw, 56px);
 }
-form{
+
+.card-contact {
+  width: min(100%, 660px);
+  background-color: rgba(0, 15, 56, 0.35);
+  box-shadow: 0 8px 24px rgba(157, 154, 154, 0.774);
+  border-radius: 10px;
+}
+
+.card-contact h1 {
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  margin-bottom: 8px;
+}
+
+.cont-form {
+  height: auto;
+  gap: 14px;
+}
+
+form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
-.card-contact{
-    box-shadow: rgba(157, 154, 154, 0.774);
-    border-radius: 10px;
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
 }
-input{
-    border: none;
-    outline: none;
-    padding: 5px;
-    width:600px ;
+
+.field-group h5 {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 500;
 }
-#imp{
-    width:250px !important;
+
+.imp-data {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
 }
-textarea{
-border: none;
-outline: none;
-padding: 5px;
-width:600px ;
+
+input,
+textarea {
+  border: none;
+  outline: none;
+  padding: 9px 12px;
+  width: 100%;
+  border-radius: 6px;
+  color: #000000;
+  background-color: #ffffff;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
 }
-.cont-form{
-    height: 80vh;
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #90caf9;
+  outline-offset: 1px;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-success-message {
+  padding: clamp(24px, 4vw, 40px) 16px;
+  text-align: center;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.form-status.error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #ffd6db;
+  font-size: 0.95rem;
+}
+
+.submit-wrap {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+
+@media (max-width: 768px) {
+  .main {
+    align-items: flex-start;
+    padding-top: 76px;
+    padding-bottom: 32px;
+  }
+
+  .card-contact {
+    width: 100%;
+  }
+
+  .imp-data {
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .main {
+    padding: 72px 12px 24px;
+  }
+
+  form {
+    gap: 14px;
+  }
+
+  .submit-wrap,
+  .card-contact button[type="submit"] {
+    width: 100%;
+  }
 }

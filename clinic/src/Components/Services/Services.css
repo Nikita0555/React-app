@@ -1,16 +1,77 @@
-.service{
-    margin:80px auto;
-    width: 90%;
+.service {
+    margin: clamp(40px, 7vw, 80px) auto;
+    width: min(90%, 1200px);
     text-align: center;
-
+    box-sizing: border-box;
 }
-.gallery{
+
+.gallery {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: stretch;
     justify-content: space-between;
+    gap: clamp(16px, 2.5vw, 28px);
     margin-bottom: 40px;
 }
-.gallery img{
-    width: 100%;
+
+.ser1 {
+    flex: 1 1 calc(25% - 21px);
+    min-width: 210px;
+    background: #ffffff;
     border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 15, 56, 0.08);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.gallery img {
+    width: 100%;
+    height: clamp(160px, 16vw, 210px);
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.ser1 h3 {
+    margin: 0;
+    padding: clamp(12px, 1.8vw, 16px) 10px;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 600;
+    color: #000f38;
+}
+
+/* Tablets & Small Laptops (992px and below): 2 columns */
+@media (max-width: 992px) {
+    .ser1 {
+        flex: 1 1 calc(50% - 14px);
+    }
+
+    .gallery img {
+        height: 200px;
+    }
+}
+
+/* Mobile Phones (576px and below): 1 column */
+@media (max-width: 576px) {
+    .service {
+        width: 92%;
+        margin: 36px auto;
+    }
+
+    .gallery {
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .ser1 {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .gallery img {
+        height: 190px;
+    }
 }

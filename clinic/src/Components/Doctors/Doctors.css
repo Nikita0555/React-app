@@ -1,43 +1,90 @@
-.doctors{
-    margin: 80px auto;
-    width: 90%;
+.doctors {
+    margin: clamp(40px, 7vw, 80px) auto;
+    width: min(90%, 1200px);
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: stretch;
     justify-content: space-between;
+    gap: clamp(18px, 2.5vw, 28px);
 }
-.doctor img{
-    width:100%;
+
+.doctor {
+    flex: 1 1 calc(33.333% - 20px);
+    min-width: 260px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.doctor img {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    max-height: 380px;
+    object-fit: cover;
     border-radius: 10px;
     display: block;
 }
-.doctor{
- flex-basis: 31%;
- position: relative;
-}
-.caption{
+
+.caption {
     border-radius: 10px;
     position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: rgba(0, 15,152, 0.3);
+    inset: 0;
+    background: rgba(0, 15, 152, 0.35);
     display: flex;
-    justify-content: center;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
     color: #fff;
+    font-weight: bold;
     cursor: pointer;
     opacity: 0;
-    padding-top: 70%;
-    transition: 0.4s;
-    color:white;
-    font-weight:bold;
+    transform: translateY(18px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.caption img{
-    width: 60px;
-    margin-bottom:10px ;
+
+.caption img {
+    width: clamp(44px, 5vw, 60px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    object-fit: contain;
+    margin-bottom: 10px;
 }
-.doctor:hover .caption{
+
+.doctor:hover .caption,
+.doctor:focus-within .caption {
     opacity: 1;
-    padding-top: 0;
+    transform: translateY(0);
+}
+
+/* Tablets & Small Laptops (900px and below) */
+@media (max-width: 900px) {
+    .doctor {
+        flex: 1 1 calc(50% - 14px);
+    }
+
+    .doctor img {
+        max-height: 340px;
+    }
+}
+
+/* Mobile Phones (600px and below) */
+@media (max-width: 600px) {
+    .doctors {
+        width: 92%;
+        margin: 40px auto;
+        gap: 18px;
+    }
+
+    .doctor {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .doctor img {
+        max-height: 300px;
+    }
 }

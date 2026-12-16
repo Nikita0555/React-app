@@ -3,13 +3,17 @@ import './Footer.css'
 
 function Footer() {
   return (
-    <div className='footer'>
-<p>@ 2025 Medical. All right reserved</p>
-<ul>
-    <li>Terms of Services</li>
-    <li>Privacy Policy</li>
-</ul>
-    </div>
+    <footer className="footer">
+      <p>&copy; 2026 Medical. All rights reserved.</p>
+      <ul>
+        <li>
+          <a href="#terms">Terms of Services</a>
+        </li>
+        <li>
+          <a href="#privacy">Privacy Policy</a>
+        </li>
+      </ul>
+    </footer>
   )
 }
 

@@ -3,20 +3,21 @@ import './Hero.css'
 import { HashLink } from 'react-router-hash-link'
 
 const Hero = () => {
-
   return (
-    <div id="hero" className='hero container'>
-        <div className='hero-text'>
-    <h1>" A perfect family clinic for both kids and adults!"</h1>
-  <p>
-    We provide to you the best choice for you. Adjust it to your health needs and make sure your undergo treatment with our
-highly qualified doctors you can consult with us which type of service is suitable for your health.</p>
-    
-  <HashLink to="#about" > <button className='btn btn-primary'>Explore more</button></HashLink>
-    
+    <section id="hero" className="hero">
+      <div className="hero-text">
+        <h1>A perfect family clinic for both kids and adults!</h1>
+        <p>
+          We provide you with the best care options tailored to your health
+          needs. Undergo treatment with our highly qualified doctors and consult
+          with us to find the service that best suits your health.
+        </p>
 
-        </div>
-    </div>
+        <HashLink smooth to="#about" className="btn btn-primary hero-btn">
+          Explore more
+        </HashLink>
+      </div>
+    </section>
   )
 }
 

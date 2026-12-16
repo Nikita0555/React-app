@@ -1,13 +1,66 @@
-.footer{
-    margin:10px auto;
+.footer {
+    width: min(90%, 1200px);
+    margin: 10px auto 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
     border-top: 1px solid #797979;
-    padding: 15px 0;
+    padding: clamp(14px, 2.5vw, 20px) 0;
+    flex-wrap: wrap;
 }
-.footer ul li{
+
+.footer p {
+    margin: 0;
+    font-size: clamp(0.85rem, 1vw, 0.95rem);
+    color: #676767;
+}
+
+.footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer ul li {
     list-style: none;
     display: inline-block;
-    margin-left: 20px;
+    margin-left: clamp(12px, 2vw, 20px);
+    font-size: clamp(0.85rem, 1vw, 0.95rem);
+    color: #676767;
+}
+
+.footer ul li:first-child {
+    margin-left: 0;
+}
+
+
+@media (max-width: 768px) {
+    .footer {
+        width: 92%;
+        gap: 12px;
+    }
+}
+
+/* Mobile Phones (600px and below) */
+@media (max-width: 600px) {
+    .footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+        padding: 16px 0;
+    }
+
+    .footer ul {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .footer ul li {
+        margin-left: 0;
+    }
 }
