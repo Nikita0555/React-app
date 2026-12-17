@@ -4,9 +4,7 @@ const cors = require("cors");
 
 const PORT = process.env.PORT || 5000;
 const app = express();
-const MONGODB_URL =
-  process.env.MONGODB_URL ||
-  "mongodb+srv://dbUserform:ClinicUser123@cluster0.nj0efhf.mongodb.net/?appName=Cluster0";
+const MONGODB_URL = process.env.MONGODB_URL;
 
 const allowedOrigins = [
   "http://localhost:5173",
@@ -21,30 +19,37 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(new Error("Not allowed by CORS"));
+        callback(null, false);
       }
     },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 // Database connection
-mongoose
-  .connect(MONGODB_URL)
-  .then(() => console.log("MongoDB is connected"))
-  .catch((err) => console.log("MongoDB connection error:", err));
+if (!MONGODB_URL) {
+  console.error("Missing MONGODB_URL environment variable");
+} else {
+  mongoose
+    .connect(MONGODB_URL)
+    .then(() => console.log("MongoDB is connected"))
+    .catch((err) => console.log("MongoDB connection error:", err));
+}
 
 // Schema & Model
-const userSchema = new mongoose.Schema({
-  name: String,
-  email: String,
-  address: String,
-  city: String,
-  state: String,
-  message: String,
-});
+const userSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    email: { type: String, required: true, trim: true },
+    address: { type: String, trim: true, default: "" },
+    city: { type: String, trim: true, default: "" },
+    state: { type: String, trim: true, default: "" },
+    message: { type: String, required: true, trim: true },
+  },
+  { timestamps: true }
+);
 
 const User = mongoose.model("User", userSchema);
 
@@ -55,19 +60,28 @@ app.get("/", (req, res) => {
 
 app.post("/submit", async (req, res) => {
   try {
+    const { name, email, address, city, state, message } = req.body;
+
+    if (!name || !email || !message) {
+      return res
+        .status(400)
+        .json({ error: "Name, email, and message are required." });
+    }
+
     const newUser = new User({
-      name: req.body.name,
-      email: req.body.email,
-      address: req.body.address,
-      city: req.body.city,
-      state: req.body.state,
-      message: req.body.message,
+      name,
+      email,
+      address,
+      city,
+      state,
+      message,
     });
+
     const savedUser = await newUser.save();
-    res.status(201).json(savedUser);
+    return res.status(201).json(savedUser);
   } catch (error) {
     console.error("Error during submitting:", error);
-    res.status(500).json({ error: "Internal server error" });
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
 
