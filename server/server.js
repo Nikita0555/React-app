@@ -10,8 +10,8 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://willowy-syrniki-scfa63.netlify.app",
-  "https://willowy-syrniki-ccfa63.netlify.app",
+  "https://clinic-website123.netlify.app",
+
 ];
 
 app.use(
