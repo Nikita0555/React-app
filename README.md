@@ -14,3 +14,4 @@ Configure these in your deployment environment (e.g., Render):
 - `RESEND_API_KEY` — Resend API key
 - `NOTIFY_EMAIL` — Recipient email address for form alerts
 - `PORT` — Server port (optional, defaults to `5000`)
+https://clinic-website123.netlify.app
